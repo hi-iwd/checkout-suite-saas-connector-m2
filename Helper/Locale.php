@@ -47,12 +47,13 @@ class Locale extends AbstractHelper
      */
     public function getBrowserLocale()
     {
-        $httpAcceptLanguage = substr($this->request->getServer('HTTP_ACCEPT_LANGUAGE'), 0, 2);
+        $httpAcceptLanguage = $this->request->getServer('HTTP_ACCEPT_LANGUAGE');
 
         if (!$httpAcceptLanguage) {
             return null;
         }
 
+        $httpAcceptLanguage = substr($httpAcceptLanguage, 0, 2);
         $acceptLocaleList = $this->getAcceptLocaleList();
 
         foreach ($acceptLocaleList as $acceptLocale) {
