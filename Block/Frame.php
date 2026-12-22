@@ -180,6 +180,16 @@ class Frame extends CheckoutOnepage
 		return $this->getUrl('customer/account/forgotpassword/');
 	}
 
+	/**
+	 * URL of the skeleton loader script served by the checkout app.
+	 *
+	 * @return string
+	 */
+	public function getSkeletonLoaderUrl()
+	{
+		return rtrim($this->helper->getAppUrl(), '/') . '/js/skeleton-loader.js';
+	}
+
     /**
      * @return mixed
      */

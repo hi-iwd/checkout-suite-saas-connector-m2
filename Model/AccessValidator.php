@@ -33,9 +33,19 @@ class AccessValidator
      */
     public function checkAccess($tokens)
     {
-        $integrationApiSecret = $this->helper->getIntegrationApiSecret();
+        $integrationApiSecret = (string) $this->helper->getIntegrationApiSecret();
 
-        return $tokens['secret'] === $integrationApiSecret;
+        // Without a saved secret, any request sending an empty secret would match
+        if ($integrationApiSecret === '') {
+            return false;
+        }
+
+        if (!is_array($tokens) || !isset($tokens['secret']) || !is_string($tokens['secret'])) {
+            return false;
+        }
+
+        // Constant-time comparison, so response timing does not reveal the secret
+        return hash_equals($integrationApiSecret, $tokens['secret']);
     }
 }
 

@@ -69,7 +69,7 @@ class CartTotals
             'quote_grand_total' => $this->priceFormat($quote->getGrandTotal()),
             'grand_total'       => $this->priceFormat($quote->getBaseGrandTotal()),
             'coupon_code'       => $quote->getCouponCode(),
-            'currency_symbol'   => $this->currency->getCurrencySymbol(),
+            'currency_symbol'   => $this->currency->load($quote->getQuoteCurrencyCode())->getCurrencySymbol(),
             'country'           => $additional ? $quoteShippingAddress->getCountryId() : null
         ];
 
